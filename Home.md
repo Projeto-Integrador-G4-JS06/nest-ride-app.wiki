@@ -51,7 +51,7 @@ O BoraAí é uma plataforma de caronas compartilhadas que conecta pessoas que de
 O sistema permite que motoristas cadastrem viagens e que usuários possam buscar e reservar viagens de forma simples e eficiente.
 <br>
 
----
+
 
 ## 1. Cadastro de Motoristas
 
