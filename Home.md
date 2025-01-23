@@ -114,20 +114,12 @@ Após o cadastro, terá acesso à busca de viagens.
 
 ### Principais entidades:
 
-- **Usuário** (Motorista ou Passageiro)
-- **Viagem**
-- **Carro**
-- **Reserva**
 
 ![image](https://github.com/user-attachments/assets/cf9e7ac1-42d9-4709-b062-f58e628e99b7)
 ---
 
 
 ## 6. Diagramas UML
-
-- **Diagrama de Casos de Uso** - Mostra as interações entre usuários e funcionalidades.
-- **Diagrama de Classes** - Define a estrutura de dados do sistema.
-- **Diagrama de Sequência** - Mostra o fluxo das operações.
 
 ---
 
