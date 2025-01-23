@@ -8,7 +8,7 @@
 - [João Henrique Almeida Cerqueira da Silva](https://github.com/Jhacss)  
 - [Lia Noemi Matsubara](https://github.com/liamatsubara)  
 - [Samuel dos Santos Francisco](https://github.com/Samuel-1210)  
-
+<br>
 ---
 
 <br>
