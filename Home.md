@@ -10,10 +10,12 @@
 - [Samuel dos Santos Francisco](https://github.com/Samuel-1210)  
 
 ---
+<br>
 ### ESCOPO DO PROJETO  
+<br>
 
 **Nome do Projeto**: BoraAí 
-
+<br>
 ### 1. Modelo do Projeto  
 Aplicativo de Caronas Compartilhadas 
 
