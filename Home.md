@@ -12,7 +12,7 @@
 
 ---
 
-<br>
+
 
 ### ESCOPO DO PROJETO  
 <br>
@@ -68,21 +68,25 @@ O sistema permite que motoristas cadastrem viagens e que usuários possam buscar
 - **Número de telefone** (`numero_telefone`);
 - **Data de Nascimento** (`data_nascimento`);
 - **Tipo de Usuário** (`tipo_usuario`).
+
 <br>
+
 Após o cadastro, o motorista terá acesso a duas opções:
+
 <br>
 
 - **Cadastrar uma Viagem;**
 - **Embarcar em uma Viagem.**
+
 <br>
 
 ---
 
-<br>
 
 ## 2. Cadastro de Viagem (Motorista)
 
 ### Campos obrigatórios:
+
 <br>
 
 - **Local de Partida** (`local_partida`);
@@ -94,37 +98,44 @@ Após o cadastro, o motorista terá acesso a duas opções:
 - **Duração** (`duracao`); 
 - **Preço por assento** (`preco`);
 - **Selecionar o carro**.
+
 <br>
 
 O motorista será vinculado como o **"Anfitrião"** da viagem.
+
 <br>
 
 ---
 
-<br>
+
 
 ## 3. Busca de Viagem (Usuário/Motorista)
 
 ### Campos de busca:
+
 <br>
 
 - **Local de Partida**;  
 - **Local de Destino**;
 - **Horário de Partida**;
 - **Data de Partida**. 
+
 <br>
 
 Se houver viagens disponíveis, o usuário pode selecionar e agendar. A viagem ficará disponível até **1 dia antes** da data programada.
+
 <br>
 
 ---
 
-<br>
+
 
 ## 4. Cadastro de Usuário Comum
+
 <br>
 
 Os usuários comuns devem realizar o cadastro inicial com os seguintes dados:
+
 <br>
 
 - **Nome** (`nome`);
@@ -136,18 +147,21 @@ Os usuários comuns devem realizar o cadastro inicial com os seguintes dados:
 - **Número de telefone** (`numero_telefone`);
 - **Data de Nascimento** (`data_nascimento`);
 - **Tipo de Usuário** (`tipo_usuario`).
+
 <br>
 
 Após o cadastro, terá acesso à busca de viagens.
+
 <br>
 
 ---
 
-<br>
+
 
 ## 5. Diagrama Entidade-Relacionamento (DER)
 
 ### Principais entidades:
+
 <br>
 
 ![image](https://github.com/user-attachments/assets/cf9e7ac1-42d9-4709-b062-f58e628e99b7)
@@ -158,6 +172,7 @@ Após o cadastro, terá acesso à busca de viagens.
 
 
 ## 6. Diagrama UML
+
 <br>
 
 
@@ -252,27 +267,31 @@ classDiagram
 ```
 ---
 
-<br>
+
 
 ## 7. Futuros Recursos
+
 <br>
 
 - Implementação de geolocalização;
 - Melhorias na interface do usuário;
 - Algoritmo de sugestão de viagens baseado em preferências.
+
 <br>
 
 ---
 
-<br>
+
 
 ## 8. Instruções para Build
+
 <br>
 
 1. Clone o repositório: `git clone <repo-url>`;
 2. Instale dependências: `npm install`;
 3. Configure variáveis de ambiente;
 4. Rode a aplicação: `npm run start:dev`.
+
 <br>
 
 ---
