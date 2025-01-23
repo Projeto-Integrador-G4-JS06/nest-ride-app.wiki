@@ -17,14 +17,19 @@
 
 **Nome do Projeto**: BoraAí 
 <br>
+
 ### 1. Modelo do Projeto  
+<br>
 Aplicativo de Caronas Compartilhadas 
+<br>
 
 ### 2. Descrição do Projeto  
+<br>
 O BoraAí é uma plataforma de caronas compartilhadas que conecta pessoas que desejam viajar juntas. Com funcionalidades intuitivas, os usuários podem cadastrar veículos, criar ou buscar viagens e se conectar de forma segura e confiável com outros viajantes que compartilham o mesmo trajeto.
 
 
-### 3. Tecnologias Utilizadas  
+### 3. Tecnologias Utilizadas 
+<br> 
 | Item                      | Tecnologia         |
 |---------------------------|--------------------|
 | **Servidor**              | Node.js           |
@@ -32,106 +37,127 @@ O BoraAí é uma plataforma de caronas compartilhadas que conecta pessoas que de
 | **Framework**             | Nest.js           |
 | **ORM**                   | TypeORM           |
 | **Banco de dados**        | MySQL             |
-
+<br>
 ---
 
 # Documentação do Sistema de Viagens
 
 ## Visão Geral
-
+<br>
 O sistema permite que motoristas cadastrem viagens e que usuários possam buscar e reservar viagens de forma simples e eficiente.
+<br>
 
 ---
 
 ## 1. Cadastro de Motoristas
 
+
 ### Campos obrigatórios:
 
-- **Nome** (`nome`)
-- **E-mail** (`email`)
-- **Senha** (`senha`)
-- **Foto** (`foto`)
-- **CPF** (`cpf`)
-- **Endereço** (`endereco`)
-- **Número de telefone** (`numero_telefone`)
-- **Data de Nascimento** (`data_nascimento`)
-- **Tipo de Usuário** (`tipo_usuario`)
-
+- **Nome** (`nome`);
+- **E-mail** (`email`);
+- **Senha** (`senha`);
+- **Foto** (`foto`);
+- **CPF** (`cpf`);
+- **Endereço** (`endereco`);
+- **Número de telefone** (`numero_telefone`);
+- **Data de Nascimento** (`data_nascimento`);
+- **Tipo de Usuário** (`tipo_usuario`).
+<br>
 Após o cadastro, o motorista terá acesso a duas opções:
+<br>
 
-- **Cadastrar uma Viagem**
-- **Embarcar em uma Viagem**
+- **Cadastrar uma Viagem;**
+- **Embarcar em uma Viagem.**
+<br>
 
 ---
+<br>
 
 ## 2. Cadastro de Viagem (Motorista)
 
 ### Campos obrigatórios:
+<br>
 
-- **Local de Partida** (`local_partida`)
-- **Horário de Partida** (`horario_partida`)
-- **Data de Partida** (`data_partida`)
-- **Local de Destino** (`local_destino`)
-- **Distância** (`distancia`) *(via API externa)*
-- **Velocidade Média** (`vel_media`) *(via API externa)*
-- **Duração** (`duracao`) *(calculada pela distância e velocidade média)*
-- **Preço por assento** (`preco`)
-- **Selecionar o carro**
+- **Local de Partida** (`local_partida`);
+- **Horário de Partida** (`horario_partida`);
+- **Data de Partida** (`data_partida`);
+- **Local de Destino** (`local_destino`);
+- **Distância** (`distancia`);
+- **Velocidade Média** (`vel_media`);
+- **Duração** (`duracao`); 
+- **Preço por assento** (`preco`);
+- **Selecionar o carro**.
+<br>
 
 O motorista será vinculado como o **"Anfitrião"** da viagem.
+<br>
 
 ---
+<br>
 
 ## 3. Busca de Viagem (Usuário/Motorista)
 
 ### Campos de busca:
+<br>
 
-- **Local de Partida** - Endpoint: `findByPartida` 
-- **Local de Destino** - Endpoint: `findByDestino`
-- **Horário de Partida** - Endpoint: `findByHoraPartida`
-- **Data de Partida** - Endpoint: `findByDataPartida` 
+- **Local de Partida**;  
+- **Local de Destino**;
+- **Horário de Partida**;
+- **Data de Partida**. 
+<br>
 
 Se houver viagens disponíveis, o usuário pode selecionar e agendar. A viagem ficará disponível até **1 dia antes** da data programada.
+<br>
 
 ---
+<br>
 
 ## 4. Cadastro de Usuário Comum
+<br>
 
 Os usuários comuns devem realizar o cadastro inicial com os seguintes dados:
+<br>
 
-- **Nome** (`nome`)
-- **E-mail** (`email`)
-- **Senha** (`senha`)
-- **Foto** (`foto`)
-- **CPF** (`cpf`)
-- **Endereço** (`endereco`)
-- **Número de telefone** (`numero_telefone`)
-- **Data de Nascimento** (`data_nascimento`)
-- **Tipo de Usuário** (`tipo_usuario`)
+- **Nome** (`nome`);
+- **E-mail** (`email`);
+- **Senha** (`senha`);
+- **Foto** (`foto`);
+- **CPF** (`cpf`);
+- **Endereço** (`endereco`);
+- **Número de telefone** (`numero_telefone`);
+- **Data de Nascimento** (`data_nascimento`);
+- **Tipo de Usuário** (`tipo_usuario`).
+<br>
 
 Após o cadastro, terá acesso à busca de viagens.
+<br>
 
 ---
+<br>
 
-## 5. Entidade-Relacionamento (ER)
+## 5. Diagrama Entidade-Relacionamento (DER)
 
 ### Principais entidades:
-
+<br>
 
 ![image](https://github.com/user-attachments/assets/cf9e7ac1-42d9-4709-b062-f58e628e99b7)
----
 
-
-## 6. Diagramas UML
+<br>
 
 ---
+
+
+## 6. Diagrama UML
+<br>
+
 
 ``` mermaid
 classDiagram
     class Usuario {
         - id: number
         - nome_completo: string
-        - username: string
+        - email: string
         - senha: string
         - cpf: string
         - data_nascimento: Date
@@ -141,7 +167,7 @@ classDiagram
         - endereco: string
         - criado_em: Date
         - atualizado_em: Date
-        - viagem: Viagem
+        - viagem: Viagem[]
         + create(usuario: Usuario): Promise<Usuario>
         + findAll(): Promise<Usuario[]>
         + findById(id: number): Promise<Usuario>
@@ -163,13 +189,12 @@ classDiagram
         - foto: string
         - tipo_combustivel: string
         - num_assentos: number
-        - autonomia: number
         - capacidade: number
         - itens: string
         - disponibilidade: boolean
         - criadoEm: Date
         - atualizadoEm: Date
-        - viagem: Viagem
+        - viagem: Viagem[]
         + create(veiculo: Veiculo): Promise<Veiculo> 
         + findById(id: number): Promise<Veiculo>
         + findByModelo(modelo: string): Promise<Veiculo[]>
@@ -194,6 +219,8 @@ classDiagram
         - preco: number
         - usuario_id: number
         - veiculo_id: number
+        - criadoEm: Date
+        - atualizadoEm: Date
         + create(viagem: Viagem): Promise<Viagem>
         + findAll(): Promise<Viagem[]>
         + findById(id: number): Promise<Viagem>
@@ -214,48 +241,27 @@ classDiagram
    Viagem "n" --> "1" Veiculo
 
 ```
+---
+<br>
 
+## 7. Futuros Recursos
+<br>
 
-## 7. API Endpoints
-
-### Motorista:
-
-- `POST /motorista/cadastro` - Cadastro de motorista
-- `POST /motorista/viagem` - Cadastro de viagem
-- `GET /motorista/viagens` - Listagem de viagens cadastradas
-
-### Passageiro:
-
-- `POST /usuario/cadastro` - Cadastro de usuário
-- `GET /viagens/busca` - Busca de viagens
-- `POST /viagens/reserva` - Reserva de assento
+- Implementação de geolocalização;
+- Melhorias na interface do usuário;
+- Algoritmo de sugestão de viagens baseado em preferências.
+<br>
 
 ---
+<br>
 
-## 8. Tecnologias Utilizadas
+## 8. Instruções para Build
+<br>
 
-- **Backend:** Node.js / Express
-- **Banco de Dados:** PostgreSQL
-- **Frontend:** React.js
-- **Autenticação:** JWT
-- **APIs Externas:** Google Maps API (distância e velocidade)
-
----
-
-## 9. Futuros Recursos
-
-- Implementação de geolocalização
-- Melhorias na interface do usuário
-- Algoritmo de sugestão de viagens baseado em preferências
-
----
-
-## 10. Instruções para Deploy
-
-1. Clone o repositório: `git clone <repo-url>`
-2. Instale dependências: `npm install`
-3. Configure variáveis de ambiente
-4. Rode a aplicação: `npm start`
-
+1. Clone o repositório: `git clone <repo-url>`;
+2. Instale dependências: `npm install`;
+3. Configure variáveis de ambiente;
+4. Rode a aplicação: `npm run start:dev`.
+<br>
 ---
 
