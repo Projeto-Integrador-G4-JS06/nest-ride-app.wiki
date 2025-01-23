@@ -127,6 +127,95 @@ Após o cadastro, terá acesso à busca de viagens.
 - **Diagrama de Classes** - Define a estrutura de dados do sistema.
 - **Diagrama de Sequência** - Mostra o fluxo das operações.
 
+``` mermaid
+classDiagram
+    class Usuario {
+        - id: number
+        - nome_completo: string
+        - username: string
+        - senha: string
+        - cpf: string
+        - data_nascimento: Date
+        - foto: string
+        - numero_telefone: string
+        - tipo_usuario: string
+        - endereco: string
+        - criado_em: Date
+        - atualizado_em: Date
+        - viagem: Viagem
+        + create(usuario: Usuario): Promise<Usuario>
+        + findAll(): Promise<Usuario[]>
+        + findById(id: number): Promise<Usuario>
+        + findByNome(nome:string): Promise<Usuario[]>
+        +findByEmail(email: string): Promise<Usuario | undefined>
+        + update(usuario: Usuario): Promise<Usuario>
+        + validarIdade((dataNascimento: string | Date, idadeMinima: number = 18)
+
+    }
+
+    class Veiculo {
+        - id: number
+        - modelo: string
+        - placa: string
+        - marca: string
+        - ano: number
+        - cor: string
+        - tipo: string
+        - foto: string
+        - tipo_combustivel: string
+        - num_assentos: number
+        - autonomia: number
+        - capacidade: number
+        - itens: string
+        - disponibilidade: boolean
+        - criadoEm: Date
+        - atualizadoEm: Date
+        - viagem: Viagem
+        + create(veiculo: Veiculo): Promise<Veiculo> 
+        + findById(id: number): Promise<Veiculo>
+        + findByModelo(modelo: string): Promise<Veiculo[]>
+        + findAll(): Promise<Veiculo[]>
+        + findAllAvailable(disponibilidade: boolean): Promise<Veiculo[]>
+        + update(veiculo: Veiculo): Promise<Veiculo>
+        + delete(id: number): Promise<DeleteResult>
+
+
+        
+    }
+
+    class Viagem {
+        - id: number
+        - local_partida: string
+        - horario_partida: string
+        - data_partida: string
+        - local_destino: string
+        - distancia: number
+        - vel_media: number
+        - duracao: number
+        - preco: number
+        - usuario_id: number
+        - veiculo_id: number
+        + create(viagem: Viagem): Promise<Viagem>
+        + findAll(): Promise<Viagem[]>
+        + findById(id: number): Promise<Viagem>
+        + findByDestino(local_destino: string): Promise<Viagem[]>
+        + findByDestino(local_destino: string): Promise<Viagem[]>
+        + update(viagem: Viagem): Promise<Viagem>
+        + delete(id: number): Promise<DeleteResult>
+        +  calcularDuracao(distancia: number, vel_media: number): number
+        + formatarDuracao(segundosTotais: number): string
+        + validarData(data_partida:Date): boolean
+        
+        
+    }
+
+    Usuario "1" --> "n" Viagem : 
+    Viagem "n" --> "1" Usuario : 
+   Veiculo "1" --> "n" Viagem 
+   Viagem "n" --> "1" Veiculo
+
+```
+
 ---
 
 ## 7. API Endpoints
