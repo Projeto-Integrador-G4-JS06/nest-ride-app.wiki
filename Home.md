@@ -30,6 +30,7 @@ O BoraAí é uma plataforma de caronas compartilhadas que conecta pessoas que de
 
 ### 3. Tecnologias Utilizadas 
 <br> 
+
 | Item                      | Tecnologia         |
 |---------------------------|--------------------|
 | **Servidor**              | Node.js           |
@@ -37,6 +38,7 @@ O BoraAí é uma plataforma de caronas compartilhadas que conecta pessoas que de
 | **Framework**             | Nest.js           |
 | **ORM**                   | TypeORM           |
 | **Banco de dados**        | MySQL             |
+
 <br>
 ---
 
