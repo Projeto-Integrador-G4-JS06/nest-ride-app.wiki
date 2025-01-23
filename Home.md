@@ -32,160 +32,143 @@ O BoraAí é uma plataforma de caronas compartilhadas que conecta pessoas que de
 
 ---
 
-1. Cadastro de Motoristas
+# Documentação do Sistema de Viagens
 
-Campos obrigatórios:
+## Visão Geral
 
-Nome (nome)
+O sistema permite que motoristas cadastrem viagens e que usuários possam buscar e reservar viagens de forma simples e eficiente.
 
-E-mail (email)
+---
 
-Senha (senha)
+## 1. Cadastro de Motoristas
 
-Foto (foto)
+### Campos obrigatórios:
 
-CPF (cpf)
-
-Endereço (endereco)
-
-Número de telefone (numero_telefone)
-
-Data de Nascimento (data_nascimento)
-
-Tipo de Usuário (tipo_usuario)
+- **Nome** (`nome`)
+- **E-mail** (`email`)
+- **Senha** (`senha`)
+- **Foto** (`foto`)
+- **CPF** (`cpf`)
+- **Endereço** (`endereco`)
+- **Número de telefone** (`numero_telefone`)
+- **Data de Nascimento** (`data_nascimento`)
+- **Tipo de Usuário** (`tipo_usuario`)
 
 Após o cadastro, o motorista terá acesso a duas opções:
 
-Cadastrar uma Viagem
+- **Cadastrar uma Viagem**
+- **Embarcar em uma Viagem**
 
-Embarcar em uma Viagem
+---
 
-2. Cadastro de Viagem (Motorista)
+## 2. Cadastro de Viagem (Motorista)
 
-Campos obrigatórios:
+### Campos obrigatórios:
 
-Local de Partida (local_partida)
+- **Local de Partida** (`local_partida`)
+- **Horário de Partida** (`horario_partida`)
+- **Data de Partida** (`data_partida`)
+- **Local de Destino** (`local_destino`)
+- **Distância** (`distancia`) *(via API externa)*
+- **Velocidade Média** (`vel_media`) *(via API externa)*
+- **Duração** (`duracao`) *(calculada pela distância e velocidade média)*
+- **Preço por assento** (`preco`)
+- **Selecionar o carro**
 
-Horário de Partida (horario_partida)
+O motorista será vinculado como o **"Anfitrião"** da viagem.
 
-Data de Partida (data_partida)
+---
 
-Local de Destino (local_destino)
+## 3. Busca de Viagem (Usuário/Motorista)
 
-Distância (distancia) (via API externa)
+### Campos de busca:
 
-Velocidade Média (vel_media) (via API externa)
+- **Local de Partida** - Endpoint: `findByPartida` *(geo localização futura)*
+- **Local de Destino** - Endpoint: `findByDestino`
+- **Horário de Partida** - Endpoint: `findByHoraPartida` *(implementação futura)*
+- **Data de Partida** - Endpoint: `findByDataPartida` *(implementação futura)*
 
-Duração (duracao) (calculada pela distância e velocidade média)
+Se houver viagens disponíveis, o usuário pode selecionar e agendar. A viagem ficará disponível até **1 dia antes** da data programada.
 
-Preço por assento (preco)
+---
 
-Selecionar o carro
-
-O motorista será vinculado como o "Anfitrião" da viagem.
-
-3. Busca de Viagem (Usuário/Motorista)
-
-Campos de busca:
-
-Local de Partida - Endpoint: findByPartida (geo localização futura)
-
-Local de Destino - Endpoint: findByDestino
-
-Horário de Partida - Endpoint: findByHoraPartida (implementação futura)
-
-Data de Partida - Endpoint: findByDataPartida (implementação futura)
-
-Se houver viagens disponíveis, o usuário pode selecionar e agendar. A viagem ficará disponível até 1 dia antes da data programada.
-
-4. Cadastro de Usuário Comum
+## 4. Cadastro de Usuário Comum
 
 Os usuários comuns devem realizar o cadastro inicial com os seguintes dados:
 
-Nome (nome)
-
-E-mail (email)
-
-Senha (senha)
-
-Foto (foto)
-
-CPF (cpf)
-
-Endereço (endereco)
-
-Número de telefone (numero_telefone)
-
-Data de Nascimento (data_nascimento)
-
-Tipo de Usuário (tipo_usuario)
+- **Nome** (`nome`)
+- **E-mail** (`email`)
+- **Senha** (`senha`)
+- **Foto** (`foto`)
+- **CPF** (`cpf`)
+- **Endereço** (`endereco`)
+- **Número de telefone** (`numero_telefone`)
+- **Data de Nascimento** (`data_nascimento`)
+- **Tipo de Usuário** (`tipo_usuario`)
 
 Após o cadastro, terá acesso à busca de viagens.
 
-5. Entidade-Relacionamento (ER)
+---
 
-Principais entidades:
+## 5. Entidade-Relacionamento (ER)
 
-Usuário (Motorista ou Passageiro)
+### Principais entidades:
 
-Viagem
+- **Usuário** (Motorista ou Passageiro)
+- **Viagem**
+- **Carro**
+- **Reserva**
 
-Carro
+---
 
-Reserva
+## 6. Diagramas UML
 
-6. Diagramas UML
+- **Diagrama de Casos de Uso** - Mostra as interações entre usuários e funcionalidades.
+- **Diagrama de Classes** - Define a estrutura de dados do sistema.
+- **Diagrama de Sequência** - Mostra o fluxo das operações.
 
-Diagrama de Casos de Uso - Mostra as interações entre usuários e funcionalidades.
+---
 
-Diagrama de Classes - Define a estrutura de dados do sistema.
+## 7. API Endpoints
 
-Diagrama de Sequência - Mostra o fluxo das operações.
+### Motorista:
 
-7. API Endpoints
+- `POST /motorista/cadastro` - Cadastro de motorista
+- `POST /motorista/viagem` - Cadastro de viagem
+- `GET /motorista/viagens` - Listagem de viagens cadastradas
 
-Motorista:
+### Passageiro:
 
-POST /motorista/cadastro - Cadastro de motorista
+- `POST /usuario/cadastro` - Cadastro de usuário
+- `GET /viagens/busca` - Busca de viagens
+- `POST /viagens/reserva` - Reserva de assento
 
-POST /motorista/viagem - Cadastro de viagem
+---
 
-GET /motorista/viagens - Listagem de viagens cadastradas
+## 8. Tecnologias Utilizadas
 
-Passageiro:
+- **Backend:** Node.js / Express
+- **Banco de Dados:** PostgreSQL
+- **Frontend:** React.js
+- **Autenticação:** JWT
+- **APIs Externas:** Google Maps API (distância e velocidade)
 
-POST /usuario/cadastro - Cadastro de usuário
+---
 
-GET /viagens/busca - Busca de viagens
+## 9. Futuros Recursos
 
-POST /viagens/reserva - Reserva de assento
+- Implementação de geolocalização
+- Melhorias na interface do usuário
+- Algoritmo de sugestão de viagens baseado em preferências
 
-8. Tecnologias Utilizadas
+---
 
-Backend: Node.js / Express
+## 10. Instruções para Deploy
 
-Banco de Dados: PostgreSQL
+1. Clone o repositório: `git clone <repo-url>`
+2. Instale dependências: `npm install`
+3. Configure variáveis de ambiente
+4. Rode a aplicação: `npm start`
 
-Frontend: React.js
+---
 
-Autenticação: JWT
-
-APIs Externas: Google Maps API (distância e velocidade)
-
-9. Futuros Recursos
-
-Implementação de geolocalização
-
-Melhorias na interface do usuário
-
-Algoritmo de sugestão de viagens baseado em preferências
-
-10. Instruções para Deploy
-
-Clone o repositório: git clone <repo-url>
-
-Instale dependências: npm install
-
-Configure variáveis de ambiente
-
-Rode a aplicação: npm start
