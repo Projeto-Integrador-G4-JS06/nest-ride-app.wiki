@@ -18,7 +18,7 @@
 Aplicativo de Caronas Compartilhadas 
 
 ### 2. Descrição do Projeto  
-# # O BoraAí é uma plataforma de caronas compartilhadas que conecta pessoas que desejam viajar juntas. Com funcionalidades intuitivas, os usuários podem cadastrar veículos, criar ou buscar viagens e se conectar de forma segura e confiável com outros viajantes que compartilham o mesmo trajeto.
+O BoraAí é uma plataforma de caronas compartilhadas que conecta pessoas que desejam viajar juntas. Com funcionalidades intuitivas, os usuários podem cadastrar veículos, criar ou buscar viagens e se conectar de forma segura e confiável com outros viajantes que compartilham o mesmo trajeto.
 ---
 
 ### 3. Tecnologias Utilizadas  
