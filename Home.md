@@ -10,6 +10,7 @@
 - [Samuel dos Santos Francisco](https://github.com/Samuel-1210)  
 
 ---
+
 <br>
 
 ### ESCOPO DO PROJETO  
@@ -40,6 +41,7 @@ O BoraAí é uma plataforma de caronas compartilhadas que conecta pessoas que de
 | **Banco de dados**        | MySQL             |
 
 <br>
+
 ---
 
 # Documentação do Sistema de Viagens
@@ -74,6 +76,7 @@ Após o cadastro, o motorista terá acesso a duas opções:
 <br>
 
 ---
+
 <br>
 
 ## 2. Cadastro de Viagem (Motorista)
@@ -96,6 +99,7 @@ O motorista será vinculado como o **"Anfitrião"** da viagem.
 <br>
 
 ---
+
 <br>
 
 ## 3. Busca de Viagem (Usuário/Motorista)
@@ -113,6 +117,7 @@ Se houver viagens disponíveis, o usuário pode selecionar e agendar. A viagem f
 <br>
 
 ---
+
 <br>
 
 ## 4. Cadastro de Usuário Comum
@@ -136,6 +141,7 @@ Após o cadastro, terá acesso à busca de viagens.
 <br>
 
 ---
+
 <br>
 
 ## 5. Diagrama Entidade-Relacionamento (DER)
@@ -244,6 +250,7 @@ classDiagram
 
 ```
 ---
+
 <br>
 
 ## 7. Futuros Recursos
@@ -255,6 +262,7 @@ classDiagram
 <br>
 
 ---
+
 <br>
 
 ## 8. Instruções para Build
@@ -265,5 +273,6 @@ classDiagram
 3. Configure variáveis de ambiente;
 4. Rode a aplicação: `npm run start:dev`.
 <br>
+
 ---
 
