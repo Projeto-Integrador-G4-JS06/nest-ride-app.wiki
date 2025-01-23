@@ -121,6 +121,9 @@ Após o cadastro, terá acesso à busca de viagens.
 
 ---
 
+![image](https://github.com/user-attachments/assets/cf9e7ac1-42d9-4709-b062-f58e628e99b7)
+
+
 ## 6. Diagramas UML
 
 - **Diagrama de Casos de Uso** - Mostra as interações entre usuários e funcionalidades.
