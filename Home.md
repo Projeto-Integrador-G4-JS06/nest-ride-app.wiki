@@ -83,10 +83,10 @@ O motorista será vinculado como o **"Anfitrião"** da viagem.
 
 ### Campos de busca:
 
-- **Local de Partida** - Endpoint: `findByPartida` *(geo localização futura)*
+- **Local de Partida** - Endpoint: `findByPartida` 
 - **Local de Destino** - Endpoint: `findByDestino`
-- **Horário de Partida** - Endpoint: `findByHoraPartida` *(implementação futura)*
-- **Data de Partida** - Endpoint: `findByDataPartida` *(implementação futura)*
+- **Horário de Partida** - Endpoint: `findByHoraPartida`
+- **Data de Partida** - Endpoint: `findByDataPartida` 
 
 Se houver viagens disponíveis, o usuário pode selecionar e agendar. A viagem ficará disponível até **1 dia antes** da data programada.
 
