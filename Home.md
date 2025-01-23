@@ -127,7 +127,7 @@ Após o cadastro, terá acesso à busca de viagens.
 - **Diagrama de Classes** - Define a estrutura de dados do sistema.
 - **Diagrama de Sequência** - Mostra o fluxo das operações.
 
-mermaid
+``` mermaid
 classDiagram
     class Usuario {
         - id: number
@@ -213,6 +213,8 @@ classDiagram
     Viagem "n" --> "1" Usuario : 
    Veiculo "1" --> "n" Viagem 
    Viagem "n" --> "1" Veiculo
+
+```
 
 
 ---
