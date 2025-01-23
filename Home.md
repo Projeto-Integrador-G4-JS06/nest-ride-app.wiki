@@ -44,15 +44,15 @@ O sistema permite que motoristas cadastrem viagens e que usuários possam buscar
 
 ### Campos obrigatórios:
 
-- **Nome** (`nome`)
-- **E-mail** (`email`)
-- **Senha** (`senha`)
-- **Foto** (`foto`)
-- **CPF** (`cpf`)
-- **Endereço** (`endereco`)
-- **Número de telefone** (`numero_telefone`)
-- **Data de Nascimento** (`data_nascimento`)
-- **Tipo de Usuário** (`tipo_usuario`)
+- **Nome** (nome)
+- **E-mail** (email)
+- **Senha** (senha)
+- **Foto** (foto)
+- **CPF** (cpf)
+- **Endereço** (endereco)
+- **Número de telefone** (numero_telefone)
+- **Data de Nascimento** (data_nascimento)
+- **Tipo de Usuário** (tipo_usuario)
 
 Após o cadastro, o motorista terá acesso a duas opções:
 
@@ -65,14 +65,14 @@ Após o cadastro, o motorista terá acesso a duas opções:
 
 ### Campos obrigatórios:
 
-- **Local de Partida** (`local_partida`)
-- **Horário de Partida** (`horario_partida`)
-- **Data de Partida** (`data_partida`)
-- **Local de Destino** (`local_destino`)
-- **Distância** (`distancia`) *(via API externa)*
-- **Velocidade Média** (`vel_media`) *(via API externa)*
-- **Duração** (`duracao`) *(calculada pela distância e velocidade média)*
-- **Preço por assento** (`preco`)
+- **Local de Partida** (local_partida)
+- **Horário de Partida** (horario_partida)
+- **Data de Partida** (data_partida)
+- **Local de Destino** (local_destino)
+- **Distância** (distancia) *(via API externa)*
+- **Velocidade Média** (vel_media) *(via API externa)*
+- **Duração** (duracao) *(calculada pela distância e velocidade média)*
+- **Preço por assento** (preco)
 - **Selecionar o carro**
 
 O motorista será vinculado como o **"Anfitrião"** da viagem.
@@ -83,10 +83,10 @@ O motorista será vinculado como o **"Anfitrião"** da viagem.
 
 ### Campos de busca:
 
-- **Local de Partida** - Endpoint: `findByPartida` *(geo localização futura)*
-- **Local de Destino** - Endpoint: `findByDestino`
-- **Horário de Partida** - Endpoint: `findByHoraPartida` *(implementação futura)*
-- **Data de Partida** - Endpoint: `findByDataPartida` *(implementação futura)*
+- **Local de Partida** - Endpoint: findByPartida *(geo localização futura)*
+- **Local de Destino** - Endpoint: findByDestino
+- **Horário de Partida** - Endpoint: findByHoraPartida *(implementação futura)*
+- **Data de Partida** - Endpoint: findByDataPartida *(implementação futura)*
 
 Se houver viagens disponíveis, o usuário pode selecionar e agendar. A viagem ficará disponível até **1 dia antes** da data programada.
 
@@ -96,15 +96,15 @@ Se houver viagens disponíveis, o usuário pode selecionar e agendar. A viagem f
 
 Os usuários comuns devem realizar o cadastro inicial com os seguintes dados:
 
-- **Nome** (`nome`)
-- **E-mail** (`email`)
-- **Senha** (`senha`)
-- **Foto** (`foto`)
-- **CPF** (`cpf`)
-- **Endereço** (`endereco`)
-- **Número de telefone** (`numero_telefone`)
-- **Data de Nascimento** (`data_nascimento`)
-- **Tipo de Usuário** (`tipo_usuario`)
+- **Nome** (nome)
+- **E-mail** (email)
+- **Senha** (senha)
+- **Foto** (foto)
+- **CPF** (cpf)
+- **Endereço** (endereco)
+- **Número de telefone** (numero_telefone)
+- **Data de Nascimento** (data_nascimento)
+- **Tipo de Usuário** (tipo_usuario)
 
 Após o cadastro, terá acesso à busca de viagens.
 
@@ -127,7 +127,7 @@ Após o cadastro, terá acesso à busca de viagens.
 - **Diagrama de Classes** - Define a estrutura de dados do sistema.
 - **Diagrama de Sequência** - Mostra o fluxo das operações.
 
-``` mermaid
+mermaid
 classDiagram
     class Usuario {
         - id: number
@@ -214,7 +214,6 @@ classDiagram
    Veiculo "1" --> "n" Viagem 
    Viagem "n" --> "1" Veiculo
 
-```
 
 ---
 
@@ -222,15 +221,15 @@ classDiagram
 
 ### Motorista:
 
-- `POST /motorista/cadastro` - Cadastro de motorista
-- `POST /motorista/viagem` - Cadastro de viagem
-- `GET /motorista/viagens` - Listagem de viagens cadastradas
+- POST /motorista/cadastro - Cadastro de motorista
+- POST /motorista/viagem - Cadastro de viagem
+- GET /motorista/viagens - Listagem de viagens cadastradas
 
 ### Passageiro:
 
-- `POST /usuario/cadastro` - Cadastro de usuário
-- `GET /viagens/busca` - Busca de viagens
-- `POST /viagens/reserva` - Reserva de assento
+- POST /usuario/cadastro - Cadastro de usuário
+- GET /viagens/busca - Busca de viagens
+- POST /viagens/reserva - Reserva de assento
 
 ---
 
@@ -254,10 +253,9 @@ classDiagram
 
 ## 10. Instruções para Deploy
 
-1. Clone o repositório: `git clone <repo-url>`
-2. Instale dependências: `npm install`
+1. Clone o repositório: git clone <repo-url>
+2. Instale dependências: npm install
 3. Configure variáveis de ambiente
-4. Rode a aplicação: `npm start`
+4. Rode a aplicação: npm start
 
 ---
-
