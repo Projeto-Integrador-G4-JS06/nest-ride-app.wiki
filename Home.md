@@ -261,8 +261,8 @@ classDiagram
 
     Usuario "1" --> "n" Viagem : 
     Viagem "n" --> "1" Usuario : 
-   Veiculo "1" --> "n" Viagem 
-   Viagem "n" --> "1" Veiculo
+    Veiculo "1" --> "n" Viagem 
+    Viagem "n" --> "1" Veiculo
 
 ```
 ---
